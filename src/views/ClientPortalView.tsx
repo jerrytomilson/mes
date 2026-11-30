@@ -24,7 +24,7 @@ interface ClientPortalViewProps {
 }
 
 export const ClientPortalView = ({ onInitiateRecovery, onNavigate }: ClientPortalViewProps) => {
-  const [assetValue, setAssetValue] = React.useState<number | string>(42500);
+  const [assetValue, setAssetValue] = React.useState<number | string>('');
   const [buffer, setBuffer] = React.useState(72);
 
   React.useEffect(() => {
@@ -406,79 +406,61 @@ export const ClientPortalView = ({ onInitiateRecovery, onNavigate }: ClientPorta
                 </div>
               </div>
  
-              {/* Asset Value Estimate */}
+              {/* Amount lost — input first, valuation bar under it */}
               <div className="space-y-4 pt-2">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
-                  <div>
-                    <label className="font-mono text-[11px] text-blue-400 font-bold uppercase tracking-widest flex items-center gap-2 mb-2">
-                      <span className="w-1 h-3 bg-blue-500/50"></span> ASSET_VALUE_ESTIMATE
-                    </label>
-                    <div className="flex items-center gap-1 text-2xl md:text-3xl text-white font-mono font-bold tracking-tighter">
-                      <span>$</span>
-                      <input 
-                        type="text"
-                        inputMode="numeric"
-                        required
-                        value={assetValue}
-                        onChange={handleAssetInputChange}
-                        className="bg-transparent border-none outline-none focus:ring-0 p-0 w-32 md:w-64 font-mono text-white placeholder:text-white/5"
-                        placeholder="Enter amount"
-                      />
-                      <span className="text-[10px] text-blue-400/50 ml-1 font-normal uppercase tracking-widest">USD_EQUIVALENT</span>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[10px] font-mono text-slate-500 block uppercase">NODE_CONFIDENCE</span>
-                    <span className="text-sm font-bold text-blue-400 font-mono">99.4%</span>
-                  </div>
-                </div>
-                <div className="relative py-4 group/slider">
-                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/10"></div>
-                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-1 pointer-events-none">
-                    {[0, 25, 50, 75, 100].map(mark => (
-                      <div key={mark} className="w-px h-1.5 bg-white/20"></div>
-                    ))}
-                  </div>
-                  
-                  <input 
-                    type="range"
-                    min="0"
-                    max="1000000"
-                    step="500"
-                    value={typeof assetValue === 'number' ? assetValue : 0}
-                    onChange={(e) => setAssetValue(parseInt(e.target.value))}
-                    className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-8 bg-transparent appearance-none cursor-pointer z-10 accent-blue-500 hover:accent-blue-400"
-                  />
-                  
-                  <div 
-                    className="absolute top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 pointer-events-none rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)] transition-all duration-300" 
-                    style={{ width: `${Math.min(100, (Number(assetValue || 0) / 1000000) * 100)}%` }}
-                  >
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_10px_#fff,0_0_20px_#3b82f6] border-2 border-blue-600 scale-110 group-hover/slider:scale-125 transition-transform"></div>
-                  </div>
-
-                  <div className="flex justify-between mt-6">
-                    <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">MIN_LIMIT: $0</span>
-                    <div className="flex items-center gap-1">
-                      <div className="w-1 h-1 rounded-full bg-blue-500 animate-pulse"></div>
-                      <span className="text-[8px] font-mono text-blue-500 uppercase tracking-widest">REALTIME_VALUATION_SCALING</span>
-                    </div>
-                    <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">MAX_SCALE: $1M</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-[220px_auto] gap-3 items-center">
-                  <label className="text-[10px] font-mono text-blue-400 uppercase tracking-widest">
-                    TYPE AMOUNT
-                  </label>
+                <label className="font-mono text-[11px] text-blue-400 font-bold uppercase tracking-widest flex items-center gap-2">
+                  <span className="w-1 h-3 bg-blue-500/50"></span> Amount Lost (USD)
+                </label>
+                <div
+                  className={`flex items-center gap-2 w-full bg-[#0a0e16]/60 border rounded-xl px-4 py-4 focus-within:border-blue-500/50 transition-all ${
+                    resolvedAssetValue > 0 ? 'border-white/10' : 'amount-field-blink border-blue-500/40'
+                  }`}
+                >
+                  <span className="text-blue-400 font-mono text-lg font-bold">$</span>
                   <input
                     type="text"
                     inputMode="numeric"
                     required
                     value={assetValue}
                     onChange={handleAssetInputChange}
-                    className="w-full bg-[#0a0e16]/60 border border-white/10 text-white px-4 py-3 rounded-xl font-mono text-sm focus:border-blue-500/50 outline-none transition-all"
-                    placeholder="ENTER_AMOUNT (required)"
+                    className="flex-1 bg-transparent border-none outline-none focus:ring-0 p-0 font-mono text-lg md:text-xl text-white placeholder:text-blue-300/70 min-w-0"
+                    placeholder="Enter amount lost (e.g. 25000)"
+                    aria-label="Estimated amount lost in US dollars"
                   />
+                </div>
+                <div className="relative py-4 group/slider">
+                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/10"></div>
+                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-1 pointer-events-none">
+                    {[0, 25, 50, 75, 100].map((mark) => (
+                      <div key={mark} className="w-px h-1.5 bg-white/20"></div>
+                    ))}
+                  </div>
+
+                  <input
+                    type="range"
+                    min="0"
+                    max="1000000"
+                    step="500"
+                    value={typeof assetValue === 'number' ? assetValue : 0}
+                    onChange={(e) => setAssetValue(parseInt(e.target.value, 10))}
+                    className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-8 bg-transparent appearance-none cursor-pointer z-10 accent-blue-500 hover:accent-blue-400"
+                    aria-label="Adjust estimated amount with valuation bar"
+                  />
+
+                  <div
+                    className="absolute top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 pointer-events-none rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)] transition-all duration-300"
+                    style={{
+                      width: `${Math.min(100, (Number(assetValue || 0) / 1000000) * 100)}%`,
+                    }}
+                  >
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_10px_#fff,0_0_20px_#3b82f6] border-2 border-blue-600 scale-110 group-hover/slider:scale-125 transition-transform"></div>
+                  </div>
+
+                  <div className="flex justify-between mt-6">
+                    <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">$0</span>
+                    <span className="text-[8px] font-mono text-blue-500 uppercase tracking-widest">Valuation bar</span>
+                    <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">$1M+</span>
+                  </div>
                 </div>
               </div>
  

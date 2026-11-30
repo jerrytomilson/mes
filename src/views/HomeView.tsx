@@ -27,7 +27,7 @@ export const HomeView = ({ onNavigate, onIntakeComplete }: HomeViewProps) => {
     void import('./ClientDashboardView');
   }, []);
 
-  const [balance, setBalance] = React.useState<number | string>(50000);
+  const [balance, setBalance] = React.useState<number | string>('');
   const traceCount = getActiveTraceCount();
 
   const [network, setNetwork] = React.useState('Bitcoin (BTC)');
@@ -475,12 +475,16 @@ export const HomeView = ({ onNavigate, onIntakeComplete }: HomeViewProps) => {
               </div>
               <div className="space-y-3 md:col-span-2 lg:col-span-1">
                 <label className="text-blue-400 text-[10px] uppercase font-bold tracking-widest">
-                  Estimated Amount (USD)
+                  Amount Lost (USD)
                 </label>
                 <p className="text-[10px] text-slate-500 font-manrope leading-snug">
-                  Type your loss amount below or use the slider to adjust.
+                  Enter the estimated amount you lost, then adjust with the bar if needed.
                 </p>
-                <div className="flex items-center gap-2 w-full bg-slate-950/50 border border-white/10 rounded-sm px-4 py-4 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500/50 transition-all">
+                <div
+                  className={`flex items-center gap-2 w-full bg-slate-950/50 border rounded-sm px-4 py-4 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500/50 transition-all ${
+                    numericBalance > 0 ? 'border-white/10' : 'amount-field-blink border-blue-500/40'
+                  }`}
+                >
                   <span className="text-blue-400 font-fira text-sm font-bold">$</span>
                   <input
                     type="text"
@@ -488,15 +492,15 @@ export const HomeView = ({ onNavigate, onIntakeComplete }: HomeViewProps) => {
                     required
                     value={balance}
                     onChange={handleAssetInputChange}
-                    placeholder="Enter amount (e.g. 25000)"
-                    className="flex-1 bg-transparent border-none outline-none focus:ring-0 p-0 font-fira text-sm text-white placeholder:text-slate-600 min-w-0"
-                    aria-label="Estimated amount in US dollars"
+                    placeholder="Enter amount lost (e.g. 25000)"
+                    className="flex-1 bg-transparent border-none outline-none focus:ring-0 p-0 font-fira text-sm text-white placeholder:text-blue-300/70 min-w-0"
+                    aria-label="Estimated amount lost in US dollars"
                   />
                   {numericBalance >= 1_000_000 && (
                     <span className="text-blue-400 font-fira text-xs font-bold">+</span>
                   )}
                 </div>
-                <div className="px-1 pt-2">
+                <div className="px-1 pt-1">
                   <input
                     className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-600"
                     max={1_000_000}
@@ -509,7 +513,7 @@ export const HomeView = ({ onNavigate, onIntakeComplete }: HomeViewProps) => {
                   />
                   <div className="flex justify-between mt-2 font-fira text-[10px] text-slate-500">
                     <span>$0</span>
-                    <span className="text-blue-400/80">Slide or type above</span>
+                    <span className="text-blue-400/80">Valuation bar</span>
                     <span>$1M+</span>
                   </div>
                 </div>
