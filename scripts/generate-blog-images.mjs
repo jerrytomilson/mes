@@ -133,6 +133,16 @@ async function createCover(slug, accent, { force = false } = {}) {
 fs.mkdirSync(blogDir, { recursive: true });
 
 const covers = [
+  ["holiday-crypto-romance-scam-surge-december-2026-recovery", 0xe11d48ff],
+  ["cyber-week-fake-crypto-deals-scam-recovery-december-2026", 0xf97316ff],
+  ["fake-irs-crypto-tax-payment-scam-recovery-december-2026", 0x1d4ed8ff],
+  ["gift-card-to-crypto-conversion-scam-family-recovery-december", 0xa78bfaff],
+  ["fake-job-crypto-equipment-deposit-scam-recovery-december-2026", 0xea580cff],
+  ["year-end-charity-crypto-donation-wallet-drain-recovery", 0x14b8a6ff],
+  ["holiday-travel-crypto-rebooking-scam-recovery-december-2026", 0x0ea5e9ff],
+  ["new-year-crypto-investment-club-scam-recovery-checklist-2027", 0x7c3aedff],
+  ["deepfake-holiday-family-emergency-crypto-scam-recovery", 0xdb2777ff],
+  ["start-crypto-recovery-case-this-week-december-2026-checklist", 0x16a34aff],
   ["instagram-crypto-investment-scam-recovery-2026", 0xe1306cff],
   ["facebook-marketplace-crypto-escrow-scam-recovery", 0x1877f2ff],
   ["whatsapp-ceo-crypto-payment-scam-business-recovery", 0x25d366ff],

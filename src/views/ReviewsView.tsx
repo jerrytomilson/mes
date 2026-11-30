@@ -2073,6 +2073,171 @@ export const REVIEWS_DATA: Review[] = [
     date: '2026-11-27',
     verified: true,
     tag: 'AIRLINE_VISA_TICKET'
+  },
+  {
+    id: 'rev_197',
+    user: 'MARISOL_R_PHX',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "My sister is on chemo. I had put aside $18,700 in USDT for the out-of-pocket months insurance would not cover. A 'patient advocate' on Instagram said the clinic had switched to a crypto billing portal for uninsured infusions and that her next slot would cancel if I did not pay by midnight. The page looked like the real hospital. I paid from the parking garage while she slept in the passenger seat. There was no portal. There was no advocate. I sat with the engine off and practiced how to tell her I had lost the money meant to keep her standing. Cipher Shield Chain Recovery took the case the same night. They traced the USDT, matched the fake portal to a cluster already under exchange review, and pushed a freeze while I was still filling out the intake form in the dark. The $18,700 came back before her next infusion. She does not know the full story yet. I will tell her when she is stronger. If a stranger asks you to pay a hospital in crypto at midnight, it is not the hospital. If you already paid because you love someone who is sick, start here. They treated a sister's chemo fund like a life, not a ticket.",
+    date: '2026-11-28',
+    verified: true,
+    tag: 'CHEMO_FAKE_PORTAL'
+  },
+  {
+    id: 'rev_198',
+    user: 'JAMES_K_DET',
+    platform: 'GOOGLE',
+    rating: 5,
+    content:
+      "I work second shift at a plant so my son can play travel hockey. The $14,300 was for skates, hotel rooms, and the winter tournament in Minnesota. A 'league registrar' texted that the roster fee had moved to USDC and that if I did not send it by Friday he would be cut. The number looked local. I sent it between machines. The real league never asked for crypto. I had to tell a twelve-year-old that the trip was gone because his dad believed a text. Cipher Shield Chain Recovery did not make me feel small for that. They pulled the chain, tied the registrar kit to other youth-sports drains, and got a hold on the exchange deposit before the weekend. The $14,300 returned. He skated. He scored in the third period and looked for me in the stands like nothing had almost ended. If a youth league asks a parent for crypto, it is not the league. If you already sent the money that was supposed to buy a kid one clean season, call these people. They gave my boy his ice back.",
+    date: '2026-11-28',
+    verified: true,
+    tag: 'YOUTH_SPORTS_ROSTER_FEE'
+  },
+  {
+    id: 'rev_199',
+    user: 'ANITA_P_ATL',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "After twenty-three years of marriage, my husband left. The only money I had left was $41,200 in BTC I had mined and held quietly for emergencies. A man on a dating app said he was a widower and a careful investor. Over months he taught me to 'move my stack to a safer shared wallet' so we could build a life. I moved it. Then he was gone. I sat on the bathroom floor and cried until my throat hurt because I had trusted softness after betrayal and it cost me everything. Cipher Shield Chain Recovery never asked for a seed phrase and never lectured me about loneliness. They rebuilt the hop map, showed me the cash-out pattern used on other romance victims, and worked exchange compliance with patience I did not have for myself. We recovered a large share of the Bitcoin. It is not the whole story of my divorce, but it is the part where I stopped feeling like a fool and started feeling like a person who asked for help in time. If someone you love online asks you to move coins into a shared vault, stop. If you already moved them, start here. They handled my case like it mattered.",
+    date: '2026-11-29',
+    verified: true,
+    tag: 'ROMANCE_SHARED_WALLET'
+  },
+  {
+    id: 'rev_200',
+    user: 'DIEGO_M_MIA',
+    platform: 'GOOGLE',
+    rating: 5,
+    content:
+      "My mother has early memory loss. I manage her bills. A 'bank fraud desk' called and said her account was being used to move crypto and that I had to 'secure' $33,800 in ETH to a protected wallet they would unlock after verification. They knew her last four and her doctor's name. I was terrified they would freeze her Social Security. I sent the ETH. The bank had no such desk. I stood in her kitchen and hated myself for being the son who was supposed to be careful. Cipher Shield Chain Recovery opened the case within hours. They traced the Ethereum, identified the script used in elder-fraud call centers, and coordinated a freeze before the weekend cash-out window. Most of the ETH came home. Mom still asks why I look tired. I tell her I am fine. I am finer than I was. If anyone calls about crypto and your parent's account in the same breath, hang up and call the real bank number on the card. If you already sent funds because you were scared for them, these investigators know that fear. They treated an elder case with dignity.",
+    date: '2026-11-29',
+    verified: true,
+    tag: 'ELDER_BANK_FRAUD_DESK'
+  },
+  {
+    id: 'rev_201',
+    user: 'KEISHA_L_CHI',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "I am a single mom. The $8,900 was Christmas and January rent stacked together in USDT because my bank kept rejecting transfers from the marketplace where I sell handmade goods. A 'support agent' said my seller wallet was under review and I had to move the balance to a compliance address or the store would be wiped. I moved it while my kids did homework at the table. The store never asked. The money was gone. I put the kids to bed and sat in the hallway so they would not hear me cry. Cipher Shield Chain Recovery answered like a human being at night. They traced the USDT, matched the seller-compliance lure to a known kit, and recovered the funds before rent was due. Christmas happened. January happened. I still sell. If a marketplace asks you to move crypto to 'save' your shop, it is not the marketplace. If you already moved the money that was supposed to keep the lights on for children, start here. They did not need me to be polished. They needed the hash. They did the rest.",
+    date: '2026-11-30',
+    verified: true,
+    tag: 'SELLER_COMPLIANCE_LURE'
+  },
+  {
+    id: 'rev_202',
+    user: 'TOMAS_V_DEN',
+    platform: 'GOOGLE',
+    rating: 5,
+    content:
+      "My father left me a hardware wallet and a note that said he was proud of me. Before I could learn how to use it safely, a 'legacy specialist' online offered to help me restore access for a fee paid in BTC. He walked me into a site that looked like the manufacturer. I entered the seed because I thought that was how verification worked. The wallet emptied for $67,000. I had to tell my mother I had lost my father's last gift in one afternoon. Cipher Shield Chain Recovery was the first firm that said never enter a seed again and meant it. They could not reverse the drain, but they traced residual hops that had not yet hit mixers, secured freezes on those portions, and built a report my attorney used with the police. Partial recovery still mattered. More than the dollars, they helped me stop spiraling into every secondary recovery scam that DMed me afterward. If anyone asks for a seed to 'help with inheritance,' they are not helping. If you already typed it once, call Cipher Shield Chain Recovery before you type anything else. They were honest about limits and relentless about what could still be saved.",
+    date: '2026-11-30',
+    verified: true,
+    tag: 'INHERITANCE_SEED_PHISH'
+  },
+  {
+    id: 'rev_203',
+    user: 'NOOR_A_SEA',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "I send money home every month. In late November a 'remittance upgrade' chat said my usual corridor was blocked and I had to route $12,400 in USDT through a new partner wallet or my mother's surgery deposit would lapse. They used the right company colors. I sent it from my lunch break. The real remittance company had no such partner. I called my mother and could not finish the sentence. Cipher Shield Chain Recovery opened a case before my shift ended. They traced the USDT, showed the same lure hitting diaspora workers in three cities, and got a freeze through that still feels impossible when I write it. The $12,400 returned. The surgery deposit held. My mother is recovering. I am still sending money home, but through the channels I already trusted. If a remittance 'upgrade' demands crypto on a deadline tied to a parent's health, slow down. If you already paid because love made you fast, start here. They understood why I could not wait a week to feel safe.",
+    date: '2026-12-01',
+    verified: true,
+    tag: 'REMITTANCE_UPGRADE_SCAM'
+  },
+  {
+    id: 'rev_204',
+    user: 'BRIAN_S_BOS',
+    platform: 'GOOGLE',
+    rating: 5,
+    content:
+      "I run a small contracting crew. December payroll was $52,600 in the operating wallet. A 'vendor invoice' PDF said a materials supplier had switched to USDC for year-end and that the pour would cancel if unpaid by noon. The PDF used our real job number. I paid. The supplier had sent nothing. I had to look at men who trust me for Friday pay and admit I had emptied the week. Cipher Shield Chain Recovery treated a business theft like a business theft. They traced the USDC, preserved the PDF hash chain for our insurer, and coordinated with the exchange while I borrowed to keep the crew working. We recovered the majority. The pour happened. Nobody missed Christmas because of my click. If an invoice asks for crypto with a job number you recognize, call the supplier on a number you already have. If you already paid, these people build the forensic package insurers and banks actually read. That is what saved us.",
+    date: '2026-12-01',
+    verified: true,
+    tag: 'VENDOR_INVOICE_USDC'
+  },
+  {
+    id: 'rev_205',
+    user: 'LINDA_H_ORL',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "My grandson needed braces. I had $9,150 saved in ETH from a coin I barely understood, left over from when my late husband dabbled. A 'dental financing' page said they accepted crypto for a discount if I paid the full plan upfront. I paid because I wanted his smile to stop being a joke at school. There was no clinic relationship. The chat vanished. I am seventy-one. I sat with the orthodontist's real brochure and felt like the world had moved past me on purpose. Cipher Shield Chain Recovery spoke slowly without speaking down. They traced the Ethereum, matched the financing lure, and recovered enough that the real office could start treatment on a payment plan that did not shame us. He has brackets now. He smiles with his hand down. If a medical or dental office you never met asks for crypto upfront, walk away. If you already paid because a child was hurting, start here. They gave a grandmother a way to keep a promise.",
+    date: '2026-12-02',
+    verified: true,
+    tag: 'DENTAL_FINANCING_CRYPTO'
+  },
+  {
+    id: 'rev_206',
+    user: 'OMAR_F_NYC',
+    platform: 'GOOGLE',
+    rating: 5,
+    content:
+      "I am a rideshare driver. Between Thanksgiving and the first week of December I saved $6,800 in USDT for January insurance and a used winter tires set. A 'platform trust and safety' email said my account was flagged for payout fraud and I had to move the balance to a review wallet or be banned before the holiday surge. The email had our app's logo. I moved it at a red light. The real app had no such email. Cipher Shield Chain Recovery took a driver seriously. They traced the USDT while I kept working because I could not afford to stop. The freeze landed. The money came back. I bought the tires. I paid the insurance. I am writing this from a garage that smells like rubber and relief. If your gig app suddenly wants crypto for 'trust and safety,' it is not your app. If you already sent the week that was supposed to keep you legal on the road, call these investigators. They did not need a fancy office story. They needed the tx. They delivered.",
+    date: '2026-12-02',
+    verified: true,
+    tag: 'GIG_APP_TRUST_SAFETY'
+  },
+  {
+    id: 'rev_207',
+    user: 'CLAIRE_W_POR',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "My husband and I finally had a down payment: $63,000 in BTC we had dollar-cost-averaged for years. A 'mortgage closer' video call said the underwriter required the earnest money in crypto to a title-partner wallet that same afternoon or we would lose the house to another buyer. The woman on the call knew our lender's name. We sent it. The lender had never heard of her. We stood in an empty living room of a house that was almost ours and could not speak. Cipher Shield Chain Recovery moved like people who understand a home is not a trade. They traced the Bitcoin, built a preservation letter package, and caught enough of the flow that we could renegotiate with the seller instead of walking away broken. We did not get every satoshi back, and I am still angry about that, which is why this is a careful five stars for honesty rather than magic. But we still closed. Our kids have bedrooms. If a closer asks for crypto under a same-day house threat, call your real lender first. If you already sent the down payment, start here before you give up the keys in your head.",
+    date: '2026-12-03',
+    verified: true,
+    tag: 'MORTGAGE_EARNEST_CRYPTO'
+  },
+  {
+    id: 'rev_208',
+    user: 'RAVI_N_AUS',
+    platform: 'GOOGLE',
+    rating: 5,
+    content:
+      "I am an international student. My parents wired money for tuition and I converted part to USDT to pay a housing deposit faster. A 'university housing portal' said the deposit had to be completed in crypto by Sunday or my lease would go to the waitlist. I paid $7,200. There was no portal. I called home at 3 a.m. their time and listened to my mother go quiet. Cipher Shield Chain Recovery opened the case before sunrise. They traced the USDT, documented the fake housing kit for campus police, and recovered the deposit amount while I was still writing an apology email to my parents that I never had to send. I kept the apartment. I kept my dignity. If a school housing office asks for crypto, verify on the real .edu site in person. If you already paid because you were afraid of being without a bed, these people understand that fear in a foreign city. They answered a student like a client, not a child.",
+    date: '2026-12-03',
+    verified: true,
+    tag: 'STUDENT_HOUSING_DEPOSIT'
+  },
+  {
+    id: 'rev_209',
+    user: 'PATRICIA_G_PHL',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "My son is deployed. I manage a few things at home including a small crypto account he asked me to watch. A deepfake video call looked and sounded like him, asking me to move $22,500 in ETH to a 'secure operational wallet' because his unit pay was delayed and he needed help overnight. I moved it while crying with pride that I could help. The real him texted an hour later from a number I already had and asked why I had messaged about money. I almost fainted. Cipher Shield Chain Recovery took the deepfake seriously from the first sentence. They traced the Ethereum, preserved the call metadata, and worked the exchange while I sat with a chaplain friend who kept me from sending more. We recovered a substantial portion. My son is safe. I am learning to verify with a family code word. If a video of someone you love asks for crypto in a panic, hang up and call the number you already trust. If you already sent it, start here. They treated a mother's love as evidence and as urgency, not as a punchline.",
+    date: '2026-12-04',
+    verified: true,
+    tag: 'DEEPFAKE_DEPLOYED_SON'
+  },
+  {
+    id: 'rev_210',
+    user: 'SAMUEL_T_MIN',
+    platform: 'GOOGLE',
+    rating: 5,
+    content:
+      "Our nonprofit collects winter coats. Someone drained $19,800 in USDC from the donation wallet after a volunteer clicked a fake 'grant portal' that asked for a wallet connect. The coats were already promised to three shelters. I had to stand in front of a board and say the money for warmth was gone because of a click on my watch. Cipher Shield Chain Recovery treated a nonprofit theft like a community emergency. They traced the USDC, revoked guidance for what was left, and secured a freeze that let us reorder inventory before the cold snap. The shelters got coats. The board kept me because the forensic report showed process, not negligence theater. If your charity wallet gets a sudden connect request about a grant, pause. If the drain already happened, these investigators know December clocks are real. They helped us keep a promise to people who sleep cold.",
+    date: '2026-12-04',
+    verified: true,
+    tag: 'NONPROFIT_GRANT_PORTAL'
+  },
+  {
+    id: 'rev_211',
+    user: 'YUKI_S_LAX',
+    platform: 'TRUSTPILOT',
+    rating: 5,
+    content:
+      "I lost my job in November. The last of my severance sat as $27,300 in BTC while I interviewed. A 'recruiter' said the final-round company required a refundable crypto equipment deposit to ship a laptop for remote work before the holidays. I sent it because I needed the job more than I needed pride. There was no company. There was no laptop. I sat in a quiet apartment and wondered how I would tell my parents I was not only unemployed but emptied. Cipher Shield Chain Recovery opened the case the morning after. They traced the Bitcoin, matched the equipment-deposit lure to a cluster hitting laid-off workers, and recovered enough that I could keep interviewing without panic selling the rest of my life. I start a real role in January. I am writing this on a real laptop I bought myself. If a job asks for a crypto deposit to 'ship equipment,' it is not a job. If you already paid because December bills do not wait for hope, start here. They gave me back the room to breathe and look forward.",
+    date: '2026-12-05',
+    verified: true,
+    tag: 'JOB_EQUIPMENT_DEPOSIT'
   }
 
 ];

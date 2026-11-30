@@ -4,6 +4,7 @@ import { BATCH_50_BLOG_POSTS } from "./blogPostsBatch50";
 import { ITALY_BLOG_POSTS } from "./blogPostsItaly";
 import { IBERIA_BLOG_POSTS } from "./blogPostsIberia";
 import { SOCIAL_BING_BLOG_POSTS } from "./blogPostsSocialBing";
+import { WEEK_DEC_2026_BLOG_POSTS } from "./blogPostsWeekDec2026";
 
 export type BlogPost = {
   id: number;
@@ -4313,6 +4314,7 @@ Many Monaco residents maintain ties to **crypto recovery London**, Manchester, o
 
 /** Newest posts first */
 export const FEATURED_BLOG_POSTS: BlogPost[] = [
+  ...(WEEK_DEC_2026_BLOG_POSTS as BlogPost[]),
   ...(SOCIAL_BING_BLOG_POSTS as BlogPost[]),
   ...(IBERIA_BLOG_POSTS as BlogPost[]),
   ...(ITALY_BLOG_POSTS as BlogPost[]),
