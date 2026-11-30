@@ -452,9 +452,7 @@ export const ClientPortalView = ({ onInitiateRecovery, onNavigate }: ClientPorta
                     style={{
                       width: `${Math.min(100, (Number(assetValue || 0) / 1000000) * 100)}%`,
                     }}
-                  >
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_10px_#fff,0_0_20px_#3b82f6] border-2 border-blue-600 scale-110 group-hover/slider:scale-125 transition-transform"></div>
-                  </div>
+                  />
 
                   <div className="flex justify-between mt-6">
                     <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">$0</span>
