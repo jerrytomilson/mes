@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { LOGO_URL } from '../constants';
 import { WhatsAppSupportPanel } from '../components/WhatsAppSupportPanel';
 import { 
@@ -19,7 +20,8 @@ import {
   Bell,
   Inbox,
   AlertTriangle,
-  Info
+  Info,
+  ArrowLeft,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
@@ -45,11 +47,19 @@ interface ClientDashboardViewProps {
 }
 
 export const ClientDashboardView = ({ caseData }: ClientDashboardViewProps) => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const resolvedCase = caseData || (() => {
     const session = loadIntakeSession();
     return session ? intakeSessionToCase(session) : null;
   })();
-  const [activeTab, setActiveTab] = React.useState<'overview' | 'messages'>('overview');
+
+  const tabFromSearch = React.useMemo<'overview' | 'messages'>(() => {
+    const tab = new URLSearchParams(location.search).get('tab');
+    return tab === 'messages' || tab === 'comms' ? 'messages' : 'overview';
+  }, [location.search]);
+
+  const [activeTab, setActiveTab] = React.useState<'overview' | 'messages'>(tabFromSearch);
   const [message, setMessage] = React.useState('');
   const [messages, setMessages] = React.useState<any[]>(() => resolvedCase?.messages || []);
   const [liveCaseData, setLiveCaseData] = React.useState<any>(resolvedCase);
@@ -57,7 +67,54 @@ export const ClientDashboardView = ({ caseData }: ClientDashboardViewProps) => {
   const [notifications, setNotifications] = React.useState<any[]>(() => resolvedCase?.notifications || []);
   const [isNotificationsOpen, setIsNotificationsOpen] = React.useState(false);
   const bellRef = React.useRef<HTMLButtonElement>(null);
+  const messagesScrollRef = React.useRef<HTMLDivElement>(null);
+  const messagesEndRef = React.useRef<HTMLDivElement>(null);
   const [notifPanelBox, setNotifPanelBox] = React.useState<{ top: number; maxHeight: number } | null>(null);
+
+  // Keep Comms in the URL so the phone/browser back button returns to portal overview
+  React.useEffect(() => {
+    setActiveTab(tabFromSearch);
+  }, [tabFromSearch]);
+
+  const goToMessages = React.useCallback(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('tab') !== 'messages') {
+      params.set('tab', 'messages');
+      navigate(
+        { pathname: location.pathname || '/portal', search: `?${params.toString()}` },
+        { state: location.state }
+      );
+    }
+    setActiveTab('messages');
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [location.pathname, location.search, location.state, navigate]);
+
+  const goToOverview = React.useCallback(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.has('tab')) {
+      params.delete('tab');
+      const search = params.toString();
+      navigate(
+        {
+          pathname: location.pathname || '/portal',
+          search: search ? `?${search}` : '',
+        },
+        { replace: true, state: location.state }
+      );
+    }
+    setActiveTab('overview');
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [location.pathname, location.search, location.state, navigate]);
+
+  React.useEffect(() => {
+    if (activeTab !== 'messages') return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    const id = window.requestAnimationFrame(() => {
+      const el = messagesScrollRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [activeTab, messages.length]);
 
   const placeNotificationPanel = React.useCallback(() => {
     const bell = bellRef.current;
@@ -638,17 +695,17 @@ export const ClientDashboardView = ({ caseData }: ClientDashboardViewProps) => {
             </AnimatePresence>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 sm:gap-4 bg-slate-950/60 p-1.5 sm:p-2 rounded-xl border border-white/5 backdrop-blur-md overflow-x-auto scrollbar-hide shrink-0">
+          <div className="flex items-center gap-2 sm:gap-4 bg-slate-950/60 p-1.5 sm:p-2 rounded-xl border border-white/5 backdrop-blur-md overflow-x-auto scrollbar-hide shrink-0">
           <button 
             type="button"
-            onClick={() => setActiveTab('overview')}
+            onClick={goToOverview}
             className={`px-4 sm:px-6 py-2 rounded-lg font-mono text-[10px] sm:text-xs font-bold transition-all uppercase tracking-widest whitespace-nowrap ${activeTab === 'overview' ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(0,98,255,0.4)]' : 'text-slate-500 hover:text-white'}`}
           >
             Overview
           </button>
           <button 
             type="button"
-            onClick={() => setActiveTab('messages')}
+            onClick={goToMessages}
             className={`px-4 sm:px-6 py-2 rounded-lg font-mono text-[10px] sm:text-xs font-bold transition-all uppercase tracking-widest whitespace-nowrap ${activeTab === 'messages' ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(0,98,255,0.4)]' : 'text-slate-500 hover:text-white'}`}
           >
             Comms
@@ -1044,7 +1101,7 @@ export const ClientDashboardView = ({ caseData }: ClientDashboardViewProps) => {
                 </div>
                 <button 
                   type="button"
-                  onClick={() => setActiveTab('messages')}
+                  onClick={goToMessages}
                   className="w-full py-4 bg-blue-600 text-white rounded-xl font-manrope font-black text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:brightness-110 transition-all shadow-[0_0_20px_#0062ff33] cursor-pointer"
                 >
                   <MessageSquare size={14} /> Open Secure Comms
@@ -1062,41 +1119,62 @@ export const ClientDashboardView = ({ caseData }: ClientDashboardViewProps) => {
             initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-[600px]"
+            className="space-y-4"
           >
+            <button
+              type="button"
+              onClick={goToOverview}
+              className="inline-flex items-center gap-2 text-slate-400 hover:text-blue-400 transition-colors font-mono text-[10px] sm:text-xs uppercase tracking-widest group"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+              Back to portal
+            </button>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
             {/* Message Center */}
-            <div className="lg:col-span-8 glass-panel rounded-2xl flex flex-col overflow-hidden border border-white/5">
+            <div className="lg:col-span-8 glass-panel rounded-2xl flex flex-col overflow-hidden border border-white/5 h-[min(70vh,640px)] min-h-[420px] lg:h-[600px]">
               {/* Chat Header */}
-              <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-slate-950/40">
-                <div className="flex items-center gap-4">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                  <div>
-                    <p className="text-xs font-bold text-white uppercase tracking-widest">Secure Terminal</p>
+              <div className="px-4 sm:px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3 bg-slate-950/40 shrink-0">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                  <button
+                    type="button"
+                    onClick={goToOverview}
+                    className="sm:hidden p-2 -ml-1 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-colors"
+                    aria-label="Back to portal"
+                  >
+                    <ArrowLeft size={16} />
+                  </button>
+                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-white uppercase tracking-widest truncate">Secure Terminal</p>
                     <p className="text-[9px] font-mono text-slate-500">ENCRYPTION: AES-256-GCM</p>
                   </div>
                 </div>
-                <Lock size={16} className="text-slate-600" />
+                <Lock size={16} className="text-slate-600 shrink-0" />
               </div>
 
-              {/* Messages Area */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-8 scrollbar-hide">
+              {/* Messages Area — min-h-0 keeps scroll above the composer */}
+              <div
+                ref={messagesScrollRef}
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 pt-6 pb-4 space-y-6 sm:space-y-8 scrollbar-hide"
+              >
                 <div className="flex justify-center">
                   <span className="text-[9px] font-mono text-slate-700 bg-white/5 px-4 py-1 rounded-full uppercase tracking-widest">Channel Initialized</span>
                 </div>
 
                 {messages.length === 0 ? (
-                  <div className="text-center py-20 opacity-30 text-[10px] font-mono uppercase tracking-widest">
+                  <div className="text-center py-16 opacity-30 text-[10px] font-mono uppercase tracking-widest">
                     Awaiting analyst uplink...
                   </div>
                 ) : (
                   messages.map((msg, i) => (
-                    <div key={i} className={`flex gap-4 ${msg.senderId === 'client' ? 'flex-row-reverse' : ''}`}>
+                    <div key={i} className={`flex gap-3 sm:gap-4 ${msg.senderId === 'client' ? 'flex-row-reverse' : ''}`}>
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
                         msg.senderId === 'client' ? 'bg-slate-800 border border-white/10' : 'bg-blue-500/20 border border-blue-500/30'
                       }`}>
                          {msg.senderId === 'client' ? <CheckCircle2 size={14} className="text-slate-400" /> : <UserIcon size={14} className="text-blue-400" />}
                       </div>
-                      <div className={`max-w-[80%] ${msg.senderId === 'client' ? 'text-right' : ''}`}>
+                      <div className={`max-w-[80%] min-w-0 ${msg.senderId === 'client' ? 'text-right' : ''}`}>
                         <div className={`p-4 rounded-2xl ${
                           msg.senderId === 'client' 
                             ? 'bg-blue-600 text-white rounded-tr-none' 
@@ -1111,17 +1189,18 @@ export const ClientDashboardView = ({ caseData }: ClientDashboardViewProps) => {
                     </div>
                   ))
                 )}
+                <div ref={messagesEndRef} className="h-1 shrink-0" aria-hidden />
               </div>
 
-              {/* Input Area */}
-              <form onSubmit={handleSendMessage} className="p-6 bg-slate-950/40 border-t border-white/10">
+              {/* Input Area — shrink-0 so it never covers messages */}
+              <form onSubmit={handleSendMessage} className="shrink-0 p-3 sm:p-4 bg-slate-950/40 border-t border-white/10">
                 <div className="relative">
                   <textarea
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="ENTER SECURE TRANSMISSION... (line breaks are kept)"
-                    rows={3}
-                    className="w-full bg-[#0a0e16]/60 border border-white/10 text-white pl-6 pr-16 py-4 rounded-xl font-mono text-sm focus:border-blue-500/50 outline-none transition-all resize-none min-h-[96px]"
+                    rows={2}
+                    className="w-full bg-[#0a0e16]/60 border border-white/10 text-white pl-4 sm:pl-6 pr-14 py-3 rounded-xl font-mono text-sm focus:border-blue-500/50 outline-none transition-all resize-none min-h-[72px] max-h-[140px]"
                   />
                   <button 
                     type="submit"
@@ -1149,6 +1228,7 @@ export const ClientDashboardView = ({ caseData }: ClientDashboardViewProps) => {
                   </div>
                 </div>
               </div>
+            </div>
             </div>
           </motion.div>
         )}
