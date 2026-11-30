@@ -58,7 +58,7 @@ export const REVIEWS_DATA: Review[] = [
     user: 'MICHAEL_B82',
     platform: 'TRUSTPILOT',
     rating: 5,
-    content: "Very skeptical at first because of so many recovery scams out there, but Digital Assets Forensics is the real deal. No upfront fees and they recovered 85% of my stolen USDT.",
+    content: "Very skeptical at first because of so many recovery scams out there, but Cipher Shield Chain Recovery is the real deal. No upfront fees and they recovered 85% of my stolen USDT.",
     date: '2026-02-15',
     verified: true,
     tag: 'ASSET_RECLAIM'
@@ -228,7 +228,7 @@ export const REVIEWS_DATA: Review[] = [
     user: 'D_WATSON_UK',
     platform: 'TRUSTPILOT',
     rating: 5,
-    content: "After my exchange account was compromised, I was lost. Digital Assets Forensics took the lead, handled all the back-and-forth with the exchange's legal team, and got my funds back.",
+    content: "After my exchange account was compromised, I was lost. Cipher Shield Chain Recovery took the lead, handled all the back-and-forth with the exchange's legal team, and got my funds back.",
     date: '2026-05-23',
     verified: true,
     tag: 'EXCHANGE_LIAISON'

@@ -327,7 +327,7 @@ export function buildProfessionalServiceSchema() {
     "@type": "ProfessionalService",
     name: "Cipher Shield Chain Recovery",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/og-image.png`,
+    image: `${SITE_URL}/og-image.jpg?v=2`,
     telephone: "+1-401-684-4683",
     email: "info@ciphershieldchain.com",
     address: {
@@ -347,8 +347,8 @@ export function buildProfessionalServiceSchema() {
       "Exchange recovery",
     ],
     sameAs: [
-      "https://www.facebook.com/profile.php?id=61590888305326&mibextid=ZbWKwL",
-      "https://www.instagram.com/cipher_shield_chain_recovery?fqnt=dzkyMHBzc3VoZjV5",
+      "https://www.facebook.com/profile.php?id=61590888305326",
+      "https://www.instagram.com/cipher_shield_chain_recovery/",
     ],
   };
 }

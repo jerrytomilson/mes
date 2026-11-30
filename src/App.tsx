@@ -22,11 +22,11 @@ import { CONTACT_EMAIL, LOGO_URL, WHATSAPP_URL } from './constants';
 import { FooterSocialLinks } from './components/SocialIcons';
 import { RouteSEO } from './components/RouteSEO';
 import { HomeView } from './views/HomeView';
-import { ClientPortalView } from './views/ClientPortalView';
 import {
   ServicesView,
   IntelligenceView,
   ClientDashboardView,
+  ClientPortalView,
   RecoveryConfirmationView,
   CaseLookupView,
   ChainTraceabilityView,
@@ -888,6 +888,8 @@ export default function App() {
                   alt="Cipher Shield Chain Recovery Agency Logo"
                   width={40}
                   height={40}
+                  loading="lazy"
+                  decoding="async"
                   className="w-10 h-10 object-contain relative z-10" 
                 />
               </div>

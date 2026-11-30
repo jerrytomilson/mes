@@ -81,9 +81,13 @@ export const FAQView = lazy(() =>
   import("./FAQView").then((m) => ({ default: m.FAQView }))
 );
 export const CaseManagerView = lazy(() => import("./AdminDashboardView"));
+export const ClientPortalView = lazy(() =>
+  import("./ClientPortalView").then((m) => ({ default: m.ClientPortalView }))
+);
 
 /** Warm the client portal workspace so Check Status / first visit open instantly. */
 export function prefetchClientWorkspace(): void {
+  void import("./ClientPortalView");
   void import("./ClientDashboardView");
   void import("./RecoveryConfirmationView");
 }
@@ -122,6 +126,7 @@ export function prefetchViewChunk(
     | "gdpr"
     | "amlkyc"
     | "clientDashboard"
+    | "clientPortal"
     | "recoveryConfirmation"
     | "caseLookup"
 ): void {
@@ -182,6 +187,9 @@ export function prefetchViewChunk(
       break;
     case "clientDashboard":
       void import("./ClientDashboardView");
+      break;
+    case "clientPortal":
+      void import("./ClientPortalView");
       break;
     case "recoveryConfirmation":
       void import("./RecoveryConfirmationView");

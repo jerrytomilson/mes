@@ -15,7 +15,7 @@ export const FIREBASE_API_URL =
   "https://us-central1-mysterybritishsh-1748710084193.cloudfunctions.net/mes";
 
 /** Header/footer logo */
-export const LOGO_URL = "/logo.png?v=8";
+export const LOGO_URL = "/logo.png?v=9";
 
 /** Square brand mark for Google / structured data (≥112×112) */
 export const BRAND_ICON_URL = `${SITE_URL}/brand-icon-512.png`;
@@ -53,20 +53,20 @@ export const SOCIAL_LINKS = [
   {
     id: "facebook",
     label: "Facebook",
-    href: "https://www.facebook.com/profile.php?id=61590888305326&mibextid=ZbWKwL",
+    href: "https://www.facebook.com/profile.php?id=61590888305326",
   },
   {
     id: "instagram",
     label: "Instagram",
-    href: "https://www.instagram.com/cipher_shield_chain_recovery?fqnt=dzkyMHBzc3VoZjV5",
+    href: "https://www.instagram.com/cipher_shield_chain_recovery/",
   },
 ] as const;
 
 /** WhatsApp Business message link — form page + email CTAs */
 export const WHATSAPP_URL = "https://wa.me/message/QYIWNLJV3ZHLE1";
 
-/** WhatsApp, Facebook, Twitter link previews — image with dark background */
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.png?v=1`;
+/** WhatsApp, Facebook, Twitter / Meta Ads link previews — compressed JPG */
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg?v=2`;
 
 export const CRYPTO_CURRENCIES = [
   "Bitcoin (BTC)",

@@ -21,7 +21,7 @@ export const SEO: React.FC<SEOProps> = ({
   keywords,
   ogType = "website",
   ogImage = OG_IMAGE_URL,
-  twitterHandle = "@DAForensics",
+  twitterHandle,
   noindex = false,
   jsonLd,
 }) => {
@@ -69,13 +69,15 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:image" content={imageUrl} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:url" content={url} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={imageUrl} />
-      <meta name="twitter:site" content={twitterHandle} />
+      <meta name="twitter:image:alt" content={fullTitle} />
+      {twitterHandle ? <meta name="twitter:site" content={twitterHandle} /> : null}
 
       <meta name="robots" content={robots} />
       <meta name="googlebot" content={robots} />

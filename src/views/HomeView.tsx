@@ -171,6 +171,8 @@ export const HomeView = ({ onNavigate, onIntakeComplete }: HomeViewProps) => {
             <button 
               type="button"
               onClick={() => onNavigate('clientPortal')}
+              onMouseEnter={() => { void import('./ClientPortalView'); }}
+              onFocus={() => { void import('./ClientPortalView'); }}
               className="bg-primary-container text-on-primary-container px-10 py-5 rounded-sm font-bold text-sm uppercase tracking-[0.2em] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_30px_rgba(0,98,255,0.4)] cursor-pointer"
             >
               Initiate Triage
@@ -221,8 +223,8 @@ export const HomeView = ({ onNavigate, onIntakeComplete }: HomeViewProps) => {
         <div className="relative h-[600px] xl:h-[800px] glass-panel rounded-sm overflow-hidden group">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent z-10 pointer-events-none" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <motion.img 
-              alt="Neural Chain Engine" 
+            <img 
+              alt="Neural Chain Engine visualization for crypto recovery forensics" 
               className="w-full h-full object-cover opacity-60 mix-blend-screen"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxz_T8aUidvRQbs3A_e-gViEpOyshtgn8rz5RagHcGzm9oZ0KHl_dlJsBS4Z0sByAk5HGYA3JfT-HyQkAIUQecOJ7_1ndRSnslqmeXjUahQo6Orec5X6hjchIFdxpER7lx4HGRJf9qd8nfahsNEyI-obzUfLPscPLspGCvNHUMNPrCQC4lGh5K7p83DbrhDiaF-c9tZk6F1gYsOzOoVyBSYDcg8A1HW2jlvHLLCs-7CYv1P0Chxj0Cooh_QIU7Db1nvPLpGIEIOEs"
               referrerPolicy="no-referrer"
@@ -230,8 +232,6 @@ export const HomeView = ({ onNavigate, onIntakeComplete }: HomeViewProps) => {
               decoding="async"
               width={1200}
               height={800}
-              animate={{ scale: [1.05, 1] }}
-              transition={{ duration: 15, repeat: Infinity, repeatType: "reverse" }}
             />
           </div>
           

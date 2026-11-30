@@ -30,7 +30,7 @@ export const AboutView = ({ onContactClick, onNavigate }: AboutViewProps) => {
           // THE ORGANIZATION · EST. 2019
         </h2>
         <h1 className="text-3xl sm:text-5xl md:text-7xl font-sans font-bold tracking-tight text-white mb-6 sm:mb-8 border-l-4 border-primary pl-4 sm:pl-8">
-          DIGITAL ASSETS FORENSICS <br/>
+          CIPHER SHIELD CHAIN RECOVERY <br/>
           <span className="text-primary italic text-2xl sm:text-4xl md:text-5xl">CRYPTO RECOVERY SPECIALISTS</span>
         </h1>
         <p className="text-slate-400 text-base sm:text-xl max-w-3xl leading-relaxed font-light">
@@ -42,12 +42,13 @@ export const AboutView = ({ onContactClick, onNavigate }: AboutViewProps) => {
       <figure className="mb-12 sm:mb-20 glass-panel overflow-hidden border border-white/10">
         <div className="bg-slate-950 flex justify-center">
           <img
-            src="/about-team.jpg"
+            src="/about-team.jpg?v=2"
             alt="Cipher Shield Chain Recovery team at a live recovery operations briefing"
-            width={1024}
-            height={1024}
+            width={960}
+            height={960}
+            loading="lazy"
             decoding="async"
-            className="w-full max-w-[1024px] h-auto object-contain"
+            className="w-full max-w-[960px] h-auto object-contain"
           />
         </div>
         <figcaption className="px-4 sm:px-8 py-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -146,7 +147,7 @@ export const AboutView = ({ onContactClick, onNavigate }: AboutViewProps) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
               <div>
                 <p className="text-slate-300 text-base sm:text-xl leading-relaxed font-light mb-6">
-                  The primary reason clients choose <span className="text-white font-bold">DIGITAL ASSETS FORENSICS</span> is our alignment of interests. Unlike traditional law firms or technical consultancies, we take all the operational risk.
+                  The primary reason clients choose <span className="text-white font-bold">CIPHER SHIELD CHAIN RECOVERY</span> is our alignment of interests. Unlike traditional law firms or technical consultancies, we take all the operational risk.
                 </p>
                 <div className="bg-emerald-500/10 border-l-4 border-emerald-500 p-4 sm:p-6">
                   <p className="text-emerald-300 font-bold italic text-sm sm:text-base">"We earn nothing unless you recover everything."</p>
