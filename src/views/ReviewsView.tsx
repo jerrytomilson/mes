@@ -2275,7 +2275,7 @@ export const ReviewsView: React.FC<ReviewsViewProps> = ({ onNavigate }) => {
   const hasMore = visibleCount < filteredReviews.length;
 
   return (
-    <main className="pt-36 sm:pt-40 pb-24 px-6 lg:px-12 max-w-[1400px] mx-auto min-h-screen">
+    <main className="pt-36 sm:pt-40 pb-24 px-4 sm:px-6 lg:px-12 max-w-[1400px] mx-auto min-h-screen overflow-x-clip">
       <SEO 
         title="Verified Client Crypto Recovery Reviews" 
         description="Read verified Google and Trustpilot-style client reviews covering freezes, full recoveries, and forensic reporting from real cryptocurrency recovery cases."
@@ -2439,9 +2439,9 @@ export const ReviewsView: React.FC<ReviewsViewProps> = ({ onNavigate }) => {
       )}
 
       {/* CTA Footer */}
-      <div className="mt-20 glass-panel p-10 rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-transparent flex flex-col md:flex-row items-center justify-between gap-8">
-        <div className="max-w-xl">
-          <h4 className="text-2xl font-bold text-white mb-2 uppercase tracking-tight">Add Your Recovery Case Review</h4>
+      <div className="mt-16 sm:mt-20 glass-panel p-5 sm:p-8 md:p-10 rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-transparent flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-8 min-w-0">
+        <div className="max-w-xl min-w-0 text-center md:text-left">
+          <h4 className="text-xl sm:text-2xl font-bold text-white mb-2 uppercase tracking-tight">Add Your Recovery Case Review</h4>
           <p className="text-slate-400 text-sm leading-relaxed">
             Sharing your experience helps other victims maintain hope and provides transparency to our reclamation network integrity metrics.
           </p>
@@ -2449,7 +2449,7 @@ export const ReviewsView: React.FC<ReviewsViewProps> = ({ onNavigate }) => {
         <button 
           type="button"
           onClick={() => onNavigate('submitReview')}
-          className="px-10 py-4 bg-blue-600 text-white font-bold text-xs uppercase tracking-[0.2em] rounded-sm shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:brightness-110 active:scale-95 transition-all w-full md:w-auto"
+          className="w-full md:w-auto max-w-full shrink-0 px-4 sm:px-8 md:px-10 py-3.5 sm:py-4 bg-blue-600 text-white font-bold text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.2em] rounded-sm shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:brightness-110 active:scale-95 transition-all text-center whitespace-normal sm:whitespace-nowrap"
         >
           SUBMIT_TESTIMONIAL
         </button>
