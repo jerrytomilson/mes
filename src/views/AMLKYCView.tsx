@@ -5,9 +5,9 @@ import { SeoEnrichment } from '../components/SeoEnrichment';
 
 export const AMLKYCView = () => {
   return (
-    <main className="pt-40 pb-32 px-6 lg:px-12 max-w-[1200px] mx-auto min-h-screen relative z-10">
+    <main className="pt-36 sm:pt-40 pb-32 px-4 sm:px-6 lg:px-12 max-w-[1200px] mx-auto min-h-screen relative z-10 overflow-x-clip">
       <div className="max-w-3xl mb-20 text-center mx-auto">
-        <h1 className="text-4xl lg:text-7xl font-manrope font-black text-white mb-8 tracking-tighter uppercase leading-none">
+        <h1 className="text-3xl sm:text-4xl lg:text-7xl font-manrope font-black text-white mb-8 tracking-tighter uppercase leading-none">
           AML/KYC <span className="text-blue-500">STANDARDS</span>
         </h1>
         <p className="text-xl text-slate-400 font-manrope leading-relaxed">
@@ -53,8 +53,8 @@ export const AMLKYCView = () => {
          </div>
       </div>
 
-      <div className="glass-panel rounded-3xl p-8 lg:p-16 border border-white/5 bg-slate-950/40 relative mb-20">
-        <h3 className="text-3xl font-black text-white mb-12 uppercase text-center tracking-tight italic">Regulatory <span className="text-blue-500">Framework</span></h3>
+      <div className="glass-panel rounded-3xl p-5 sm:p-8 lg:p-16 border border-white/5 bg-slate-950/40 relative mb-20 min-w-0">
+        <h3 className="text-2xl sm:text-3xl font-black text-white mb-10 sm:mb-12 uppercase text-center tracking-tight italic">Regulatory <span className="text-blue-500">Framework</span></h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {[
             { icon: <Landmark />, title: "VASP Compliance", desc: "Aligning with FATF Travel Rule requirements for all cross-exchange asset transfers." },
@@ -71,14 +71,14 @@ export const AMLKYCView = () => {
           ))}
         </div>
         
-        <div className="mt-16 pt-8 border-t border-white/10 flex items-center justify-center gap-6">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">FATF_PROTOCOL_SYNC</span>
+        <div className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 min-w-0">
+          <div className="flex items-center justify-center gap-2 max-w-full min-w-0">
+            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></div>
+            <span className="text-[9px] sm:text-[10px] font-mono text-slate-500 uppercase tracking-[0.12em] sm:tracking-widest break-all sm:break-normal text-center">FATF_PROTOCOL_SYNC</span>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">OFAC_WATCHLIST_LIVE</span>
+          <div className="flex items-center justify-center gap-2 max-w-full min-w-0">
+            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></div>
+            <span className="text-[9px] sm:text-[10px] font-mono text-slate-500 uppercase tracking-[0.12em] sm:tracking-widest break-all sm:break-normal text-center">OFAC_WATCHLIST_LIVE</span>
           </div>
         </div>
       </div>
